@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Doso portfolio</title>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="icon" href="static/icono.png">
+</head>
+<body>
+
+  <!-- ========================================================
+       1. VERSIÓN ESCRITORIO: PANTALLA DIRECTA COVER FLOW
+       Limpia, inmersiva, sin marcos, sin barras ni botones
+       ======================================================== -->
+  <main class="desktop-coverflow-wrapper" id="desktopView">
+
+    <div class="cf-viewport" id="cfViewport">
+      
+      <!-- Contenedor 3D de las portadas -->
+      <div class="cf-stage" id="cfStage">
+        <!-- Generado dinámicamente con app.js -->
+      </div>
+
+      <!-- TÍTULO Y ARTISTA (Sin encuadre ni bordes) -->
+      <div class="cf-album-badge" id="cfAlbumBadge">
+        <h2 class="badge-artist" id="cfCurrentArtist">Artista</h2>
+        <h3 class="badge-title" id="cfCurrentTitle">Título del Álbum</h3>
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- ========================================================
+       2. VERSIÓN MÓVIL: IPOD CLASSIC CON LA ICÓNICA RUEDA (CLICK WHEEL)
+       Se activa automáticamente en dispositivos móviles
+       ======================================================== -->
+  <main class="mobile-classic-wrapper" id="mobileView">
+
+    <!-- CUERPO DEL IPOD CLASSIC VERTICAL -->
+    <div class="classic-ipod-chassis">
+
+      <!-- PANTALLA DEL IPOD CLASSIC -->
+      <div class="classic-screen-container">
+        
+        <!-- Barra de estado clásica de iPod OS -->
+        <div class="classic-status-bar">
+          <span class="classic-brand-text" id="classicStatusTitle">iPod</span>
+          <span class="classic-play-icon hidden" id="classicPlayStatus">▶</span>
+          <div class="classic-battery">
+            <div class="classic-battery-fill"></div>
+          </div>
+        </div>
+
+        <!-- Contenido de pantalla: Vistas del iPod Classic -->
+        <div class="classic-screen-content" id="classicScreenContent">
+          
+          <!-- VISTA 1: MENÚ DE AÑOS -->
+          <div class="classic-menu-view" id="classicYearsMenuView">
+            <div class="classic-menu-header">Año</div>
+            <ul class="classic-menu-list" id="classicYearsList">
+              <!-- Generado dinámicamente -->
+            </ul>
+          </div>
+
+          <!-- VISTA 2: "Now Playing" con carátula y metadatos -->
+          <div class="classic-now-playing hidden" id="classicNowPlaying">
+            <div class="classic-cover-box" id="classicCoverBox">
+              <img id="classicCoverImg" src="" alt="Portada actual" class="classic-cover-img">
+            </div>
+
+            <div class="classic-meta-box">
+              <div class="classic-title" id="classicTitle">Título</div>
+              <div class="classic-artist" id="classicArtist">Artista</div>
+              <div class="classic-genre" id="classicGenre">Género</div>
+              <div class="classic-counter" id="classicCounter">4 de 14</div>
+              
+              <!-- Barra de progreso simulada -->
+              <div class="classic-progress-wrap">
+                <span class="time-cur">1:12</span>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <span class="time-total">-2:04</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- VISTA 3: Tracklist y descripción del álbum -->
+          <div class="classic-tracklist-view hidden" id="classicTracklistView">
+            <div class="classic-view-header">
+              <span id="classicTracklistTitle">Canciones</span>
+              <button class="classic-hd-btn" id="classicHdBtn">Ver HD</button>
+            </div>
+            <div class="classic-description-box" id="classicDescBox">
+              <!-- Descripción del proyecto -->
+            </div>
+            <ul class="classic-tracklist-list" id="classicTracklistList">
+              <!-- Canciones -->
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- LA ICÓNICA RUEDA TÁCTIL (CLICK WHEEL) -->
+      <div class="classic-wheel-area">
+        <div class="classic-clickwheel" id="clickWheel">
+          
+          <!-- Botón Superior: MENU -->
+          <button class="wheel-btn btn-menu" id="wheelBtnMenu" aria-label="Menú">
+            <span>MENU</span>
+          </button>
+
+          <!-- Botón Izquierdo: PREV |<< -->
+          <button class="wheel-btn btn-prev" id="wheelBtnPrev" aria-label="Anterior">
+            <svg width="22" height="14" viewBox="0 0 24 16" fill="currentColor">
+              <polygon points="12 1 2 8 12 15 12 1"></polygon>
+              <polygon points="22 1 12 8 22 15 22 1"></polygon>
+              <rect x="0" y="1" width="2" height="14"></rect>
+            </svg>
+          </button>
+
+          <!-- Botón Derecho: NEXT >>| -->
+          <button class="wheel-btn btn-next" id="wheelBtnNext" aria-label="Siguiente">
+            <svg width="22" height="14" viewBox="0 0 24 16" fill="currentColor">
+              <polygon points="2 1 12 8 2 15 2 1"></polygon>
+              <polygon points="12 1 22 8 12 15 12 1"></polygon>
+              <rect x="22" y="1" width="2" height="14"></rect>
+            </svg>
+          </button>
+
+          <!-- Botón Inferior: PLAY/PAUSE >|| -->
+          <button class="wheel-btn btn-playpause" id="wheelBtnPlayPause" aria-label="Reproducir / Pausa">
+            <svg width="24" height="14" viewBox="0 0 26 16" fill="currentColor">
+              <polygon points="2 1 12 8 2 15 2 1"></polygon>
+              <rect x="16" y="2" width="3" height="12"></rect>
+              <rect x="22" y="2" width="3" height="12"></rect>
+            </svg>
+          </button>
+
+          <!-- BOTÓN CENTRAL (SELECT) -->
+          <button class="wheel-center-button" id="wheelBtnCenter" aria-label="Seleccionar">
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pistas móviles -->
+    <div class="mobile-hints">
+      <span>Gira con el dedo sobre la rueda o pulsa |◀◀ y ▶▶| para navegar</span>
+    </div>
+
+  </main>
+
+
+  <!-- ========================================================
+       3. MODAL LIGHTBOX HD (VER PORTADA COMPLETA 3000x3000px)
+       ======================================================== -->
+  <div class="lightbox-modal hidden" id="lightboxModal">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <div class="lightbox-header">
+        <div class="lightbox-title-wrap">
+          <h2 id="lightboxTitle">Título</h2>
+          <span id="lightboxArtist" class="lightbox-sub">Artista</span>
+        </div>
+        <div class="lightbox-actions">
+          <a id="lightboxDownloadBtn" href="#" download class="lightbox-btn" target="_blank" title="Descargar original">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Descargar HD</span>
+          </a>
+          <button id="lightboxCloseBtn" class="lightbox-btn close-btn" title="Cerrar">✕</button>
+        </div>
+      </div>
+
+      <div class="lightbox-image-wrapper">
+        <img id="lightboxImage" src="" alt="Portada original">
+      </div>
+
+      <div class="lightbox-footer">
+        <p id="lightboxDescription">Descripción del proyecto</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SECCIÓN: FÚTBOL (DISEÑOS GRANDES EN CUATRO COLUMNAS)
+       ======================================================== -->
+  <section class="section-futbol hidden" id="futbolView">
+    <div class="futbol-content-wrap">
+      <!-- Encabezado / Explicación del proyecto -->
+      <header class="futbol-header">
+        <h1 class="futbol-title">DISEÑO DEPORTIVO / FÚTBOL</h1>
+        <p class="futbol-description">
+          Colección de diseños gráficos, creatividades para redes sociales, matchdays y conceptos visuales desarrollados para proyectos deportivos y clubes de fútbol. Exploración de tipografía dinámica, jerarquía visual y composición de alto impacto.
+        </p>
+      </header>
+
+      <div class="futbol-gallery-container">
+        <div class="futbol-column" id="futbolCol1"></div>
+        <div class="futbol-column" id="futbolCol2"></div>
+        <div class="futbol-column" id="futbolCol3"></div>
+        <div class="futbol-column" id="futbolCol4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       4. FOOTER GENERAL
+       ======================================================== -->
+  <footer class="app-footer">
+    <div class="footer-left">
+      <span class="footer-text">2026</span>
+    </div>
+    <nav class="footer-nav" aria-label="Navegación de secciones">
+      <button class="footer-nav-btn active" id="btnNavPortadas" type="button">Portadas</button>
+      <button class="footer-nav-btn" id="btnNavFutbol" type="button">Fútbol</button>
+    </nav>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="constants.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

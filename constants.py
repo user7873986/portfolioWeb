@@ -1,0 +1,245 @@
+"""
+Constantes del proyecto IpodWeb
+"""
+
+ALBUMS_DATA = [
+    {
+        "id": "duki-5205",
+        "artist": "Duki",
+        "title": "5205",
+        "year": "2024",
+        "genre": "Trap / Urban",
+        "file": "5205-DUKI.jpg",
+        "short_desc": "Diseño conceptual para DUKI con estética agresiva, tipografía cruda y atmósfera nocturna de trap.",
+    },
+    {
+        "id": "rojuu-cityroc",
+        "artist": "Rojuu",
+        "title": "CITYROC",
+        "year": "2024",
+        "genre": "Emo Trap / Cyber Rock",
+        "file": "CITYROC-ROJUU4.jpg",
+        "short_desc": "Concepto visual cyber-punk y emo trap con tipografías distorsionadas y paleta neón para Rojuu.",
+    },
+    {
+        "id": "duki-givenchy",
+        "artist": "Duki",
+        "title": "Givenchy",
+        "year": "2022",
+        "genre": "Trap",
+        "file": "Duki Givenchy.jpg",
+        "short_desc": "El regreso al trap de Duki. Portada alternativa con tratamiento fotográfico dramático y minimalista.",
+    },
+    {
+        "id": "sticky-curioso",
+        "artist": "Sticky M.A.",
+        "title": "El Curioso Caso de Sticky M.A.",
+        "year": "2023",
+        "genre": "Trap / Psicodélico",
+        "file": "el curioso caso de Sticky MA (1).jpg",
+        "short_desc": "Concepto cinematográfico y psicodélico inspirado en Benjamin Button adaptado al universo de Sticky M.A.",
+    },
+    {
+        "id": "drake-family-matters",
+        "artist": "Drake",
+        "title": "Family Matters",
+        "year": "2024",
+        "genre": "Hip Hop",
+        "file": "FAMILY MATTERS.jpg",
+        "short_desc": "Rediseño editorial oscuro para Family Matters de Drake con atmósfera de misterio y polaroid.",
+    },
+    {
+        "id": "cmari-latin-lover",
+        "artist": "C. Marí",
+        "title": "Latin Lover Songs 2",
+        "year": "2024",
+        "genre": "R&B Latino / Melodic",
+        "file": "LATIN LOVER SONGS 2 -CMARI.jpg",
+        "short_desc": "Estética retro romántica de los 90s/2000s con collage fotográfico y tonalidades cálidas.",
+    },
+    {
+        "id": "mora-lo-mismo",
+        "artist": "Mora",
+        "title": "Lo Mismo de Siempre",
+        "year": "2023",
+        "genre": "Reggaeton Melancólico",
+        "file": "LO MISMO DE SIEMPRE-MORA.jpg",
+        "short_desc": "Portada etérea con gradientes violetas y estética melancólica contemporánea para Mora.",
+    },
+    {
+        "id": "saiko-natsukashii",
+        "artist": "Saiko",
+        "title": "Natsukashii Yoru (懐かしい夜)",
+        "year": "2024",
+        "genre": "Urban / Anime Synth",
+        "file": "NATSUKASHII YORU-SAIKOpintura (1).jpg",
+        "short_desc": "Técnica digital pictórica estilo óleo anime con estética nocturna inspirada en Tokio para Saiko.",
+    },
+    {
+        "id": "duki-nwts",
+        "artist": "Duki",
+        "title": "Nothing Was The Same",
+        "year": "2024",
+        "genre": "Trap / Rap",
+        "file": "NOTHING WAS THE SAME - DUKI.jpg",
+        "short_desc": "Tributo e hibridación visual del clásico cielo azul de Drake adaptado a la figura de Duki.",
+    },
+    {
+        "id": "rifle-taliban",
+        "artist": "Tarchilom",
+        "title": "Rifle Talibán",
+        "year": "2024",
+        "genre": "Drill / Raw Trap",
+        "file": "RIFLE TALIBÁN-COVER3.jpg",
+        "short_desc": "Diseño crudo, callejero y minimalista con estética militar urbana y alto contraste.",
+    },
+    {
+        "id": "beny-morad-planeta",
+        "artist": "Beny Jr & Morad",
+        "title": "Saliendo del Planeta",
+        "year": "2023",
+        "genre": "Afrobeat / Drill",
+        "file": "Saliendo del planeta.jpg",
+        "short_desc": "Portada conceptual cósmica y espacial con gradientes celestes para el sonido de Beny Jr.",
+    },
+    {
+        "id": "saramalacara-album",
+        "artist": "Saramalacara",
+        "title": "Heráldica / Álbum",
+        "year": "2024",
+        "genre": "Hyperpop / Cyberpunk",
+        "file": "SARAMALACARA-ALBUM.jpg",
+        "short_desc": "Identidad cibernética Y2K, tipografía líquida cromada y modelado 3D futurista.",
+    },
+    {
+        "id": "belizekali-super",
+        "artist": "Belizekali",
+        "title": "Super",
+        "year": "2024",
+        "genre": "Electronic / Trap",
+        "file": "SUPER-BELIZEKALI.jpg",
+        "short_desc": "Composición vibrante con alto contraste cromático y composición cinética de impacto.",
+    },
+    {
+        "id": "tarchi-memento-mori",
+        "artist": "Tarchi",
+        "title": "Recuerda Que Vas A Morir",
+        "year": "2024",
+        "genre": "Dark Trap / Memento Mori",
+        "file": "TARCHI-RECUERDA QUE VAS A MORIR.jpg",
+        "short_desc": "Simbolismo Memento Mori clásico y barroco fusionado con estética oscura y gótica contemporánea.",
+    },
+]
+
+FOOTER_TEXT = "2026"
+
+FUTBOL_DATA = [
+    # 2026 (Primero)
+    {
+        "id": "snj-2026-01-matchday",
+        "title": "Matchday: Susanojete vs Hijos de Dios",
+        "file": "2026_01_matchday.jpg",
+        "year": "2026",
+    },
+    {
+        "id": "snj-2026-02-convo",
+        "title": "Convocatoria F7",
+        "file": "2026_02_convo.jpg",
+        "year": "2026",
+    },
+    {
+        "id": "snj-2026-03-fin",
+        "title": "Final del Encuentro",
+        "file": "2026_03_fin.jpg",
+        "year": "2026",
+    },
+    {
+        "id": "snj-2026-04-matchday",
+        "title": "Matchday Liga F7",
+        "file": "2026_04_matchday.jpeg",
+        "year": "2026",
+    },
+    {
+        "id": "snj-2026-04-next",
+        "title": "Up Next: Total F7",
+        "file": "2026_04_next.jpeg",
+        "year": "2026",
+    },
+    {
+        "id": "snj-2026-05-next",
+        "title": "3.10 Matchday: Susanojete FC vs Bucheon",
+        "file": "2026_05_next.jpg",
+        "year": "2026",
+    },
+    {
+        "id": "snj-2026-06-next",
+        "title": "Up Next: Seúl Sunset",
+        "file": "2026_06_next.jpg",
+        "year": "2026",
+    },
+    {
+        "id": "snj-2026-07-fixtures",
+        "title": "Gira de pretemporada en Corea del Sur",
+        "file": "2026_07_fixtures.jpg",
+        "year": "2026",
+    },
+    {
+        "id": "snj-2026-08-victoria",
+        "title": "Victoria en Seúl #VAMOSJETERS",
+        "file": "2026_08_victoria.jpg",
+        "year": "2026",
+    },
+    {
+        "id": "snj-2026-09-victoria",
+        "title": "Celebración Victoria Seúl",
+        "file": "2026_09_victoria.jpg",
+        "year": "2026",
+    },
+    {
+        "id": "snj-2026-10-suerte",
+        "title": "Comunicado Oficial",
+        "file": "2026_10_suerte.webp",
+        "year": "2026",
+    },
+
+    # 2025
+    {
+        "id": "snj-2025-01-matchday",
+        "title": "Matchday 2025",
+        "file": "2025_01_matchday.jpg",
+        "year": "2025",
+    },
+    {
+        "id": "snj-2025-02-once",
+        "title": "Once Inicial 2025",
+        "file": "2025_02_once.webp",
+        "year": "2025",
+    },
+    {
+        "id": "snj-2025-03-fin",
+        "title": "Final 2025",
+        "file": "2025_03_fin.jpg",
+        "year": "2025",
+    },
+
+    # 2024
+    {
+        "id": "snj-2024-01-matchday",
+        "title": "Matchday 2024",
+        "file": "2024_01_matchday.webp",
+        "year": "2024",
+    },
+    {
+        "id": "snj-2024-02-once",
+        "title": "Once Inicial 2024",
+        "file": "2024_02_once.webp",
+        "year": "2024",
+    },
+    {
+        "id": "snj-2024-03-fin",
+        "title": "Final 2024",
+        "file": "2024_03_fin.webp",
+        "year": "2024",
+    },
+]
+
