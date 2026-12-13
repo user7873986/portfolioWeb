@@ -269,7 +269,6 @@ const ROPA_DATA = [
     collection: '7suki Studios',
     year: '2024',
     detail: 'Marrón chocolate · Gráfica japonesa en rosa con paisaje Fuji y motivo tribal.',
-    sizes: ['S', 'M', 'L', 'XL'],
     file: '1.png'
   },
   {
@@ -279,7 +278,6 @@ const ROPA_DATA = [
     collection: '7suki Studios',
     year: '2024',
     detail: 'Gris carbón · Just Travelling The World 2024 Tour con monte Fuji y luna.',
-    sizes: ['S', 'M', 'L', 'XL'],
     file: '4.png'
   },
   {
@@ -289,7 +287,6 @@ const ROPA_DATA = [
     collection: '7suki Studios',
     year: '2024',
     detail: 'Negro · Estética motorsport japonesa con tipografía cromada rosa y deportivo.',
-    sizes: ['S', 'M', 'L', 'XL'],
     file: '5.png'
   },
   {
@@ -299,7 +296,6 @@ const ROPA_DATA = [
     collection: '7suki Studios',
     year: '2024',
     detail: 'Blanco óptico · Estrella negra con tipografía gótica Forever sobre logo Tsuki.',
-    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     file: '2.png'
   },
   {
@@ -309,7 +305,6 @@ const ROPA_DATA = [
     collection: '7suki Studios',
     year: '2024',
     detail: 'Lila · Estampado monocromo rosa con ilustración arquitectónica y lettering bubble.',
-    sizes: ['S', 'M', 'L', 'XL'],
     file: '3.png'
   },
   {
@@ -319,7 +314,6 @@ const ROPA_DATA = [
     collection: '7suki Studios',
     year: '2024',
     detail: 'Negro · Lettering gótico cromado 7suki y mirada felina en magenta.',
-    sizes: ['S', 'M', 'L', 'XL'],
     file: '6.png'
   }
 ];

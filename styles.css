@@ -1131,139 +1131,12 @@ html, body {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.9) 100%);
 }
 
-.ropa-ghost-title {
-  position: absolute;
-  top: 4%;
-  right: 4%;
-  font-family: var(--font-display);
-  font-size: clamp(110px, 18vw, 240px);
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.38);
-  line-height: 0.9;
-  white-space: nowrap;
-}
-
 .ropa-swashes-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
-}
-
-/* Barra superior: [ HOME ] + título official ROPA + toggle cromado */
-.ropa-topbar {
-  position: relative;
-  z-index: 20;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  padding: 16px 36px 0 36px;
-  min-height: 126px;
-}
-
-.ropa-home-pill {
-  position: absolute;
-  top: 10px;
-  left: 16px;
-  padding: 4px 12px;
-  background: linear-gradient(180deg, #9aa4b4 0%, #5b6370 50%, #3d434e 52%, #6d7686 100%);
-  border: 1px solid rgba(20, 26, 36, 0.55);
-  border-radius: 3px;
-  color: #f4f7fb;
-  font-family: var(--font-display);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  transition: filter 0.16s ease, transform 0.14s ease;
-}
-
-.ropa-home-pill:hover {
-  filter: brightness(1.16);
-  transform: translateY(-1px);
-}
-
-.ropa-title-block {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding-left: 58px;
-  margin-top: 22px;
-}
-
-.ropa-kicker {
-  font-family: var(--font-text);
-  font-size: clamp(18px, 2.2vw, 28px);
-  font-weight: 300;
-  font-style: italic;
-  letter-spacing: 1.5px;
-  color: #0b0d12;
-  text-shadow: 0 0 12px rgba(255, 255, 255, 0.92), 0 1px 4px rgba(255, 255, 255, 0.9);
-  margin-left: 28px;
-  margin-bottom: -10px;
-  line-height: 1;
-}
-
-.ropa-main-title {
-  font-family: var(--font-display);
-  font-size: clamp(54px, 7.6vw, 96px);
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  line-height: 0.92;
-  color: #090b0f;
-  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.65);
-}
-
-/* Toggle cromado brillante estilo Y2K: RACK | LIST */
-.ropa-chrome-toggle {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #f3f6fa 0%, #9fa7b3 45%, #5b616b 55%, #d9dfe8 100%);
-  border: 1px solid #3c424d;
-  box-shadow:
-    0 6px 16px rgba(10, 18, 30, 0.36),
-    inset 0 1px 1px rgba(255, 255, 255, 0.9);
-  margin-bottom: 10px;
-}
-
-.ropa-chrome-btn {
-  position: relative;
-  border: none;
-  padding: 7px 22px;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  color: #e6ecf5;
-  cursor: pointer;
-  background: linear-gradient(180deg, #565d68 0%, #292d35 49%, #14171c 51%, #353b46 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: filter 0.18s ease, background 0.18s ease;
-}
-
-.ropa-chrome-btn:first-child {
-  border-radius: 999px 0 0 999px;
-  border-right: 1px solid rgba(0, 0, 0, 0.65);
-}
-
-.ropa-chrome-btn:last-child {
-  border-radius: 0 999px 999px 0;
-}
-
-.ropa-chrome-btn:hover {
-  filter: brightness(1.14);
-}
-
-.ropa-chrome-btn.active {
-  color: #ffffff;
-  background: linear-gradient(180deg, #86befb 0%, #4381de 49%, #275eb8 51%, #5798ec 100%);
-  text-shadow: 0 1px 2px rgba(0, 20, 60, 0.65);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75);
 }
 
 /* ================= VISTA PERCHERO ARQUEADO 3D ================= */
@@ -1275,7 +1148,7 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 10px;
+  padding: clamp(22px, 4.5vh, 48px) 0 12px 0;
   min-height: 0;
 }
 
@@ -1368,7 +1241,7 @@ html, body {
 .ropa-garment-img {
   width: 100%;
   height: auto;
-  max-height: 44vh;
+  max-height: 52vh;
   object-fit: contain;
   display: block;
   pointer-events: none;
@@ -1381,31 +1254,6 @@ html, body {
   transform: scale(1.018);
 }
 
-.ropa-center-badge {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%) translateY(6px);
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: rgba(14, 18, 26, 0.86);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  font-family: var(--font-display);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  opacity: 0;
-  pointer-events: none;
-  white-space: nowrap;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.ropa-rack-item.is-center:hover .ropa-center-badge {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
 /* ================= PLACA INFERIOR DE ALUMINIO CON REMACHES ================= */
 .ropa-plate-bar {
   position: relative;
@@ -1413,58 +1261,9 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
   width: 100%;
-  max-width: 720px;
+  max-width: 540px;
   padding: 0 20px;
-}
-
-/* Botones circulares cromados ◀ ▶ estilo AFTER */
-.ropa-chrome-arrow {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  padding: 5px;
-  border: 1px solid #444a54;
-  background: conic-gradient(
-    from 210deg,
-    #6c727d 0deg,
-    #f6f8fb 60deg,
-    #8d94a0 125deg,
-    #323740 190deg,
-    #dfe5ed 260deg,
-    #6c727d 360deg
-  );
-  box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.34),
-    inset 0 1px 1px rgba(255, 255, 255, 0.9);
-  cursor: pointer;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.16s ease, filter 0.16s ease;
-}
-
-.ropa-chrome-arrow:hover {
-  transform: scale(1.07);
-  filter: brightness(1.08);
-}
-
-.ropa-chrome-arrow:active {
-  transform: scale(0.95);
-}
-
-.ropa-arrow-core {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 45% 25%, #5b626f 0%, #1d2026 55%, #0c0e12 100%);
-  color: #f3f6fa;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.32), inset 0 -2px 4px rgba(0, 0, 0, 0.7);
 }
 
 /* Placa rectangular de aluminio cepillado con 4 tornillos */
@@ -1472,7 +1271,7 @@ html, body {
   position: relative;
   flex: 1;
   min-width: 0;
-  max-width: 470px;
+  max-width: 480px;
   padding: 15px 24px 14px 24px;
   border-radius: 8px;
   border: 1.5px solid #4a505a;
@@ -1555,92 +1354,19 @@ html, body {
   color: #14171d;
   text-transform: uppercase;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
-  margin-bottom: 10px;
+  margin-bottom: 5px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.ropa-plate-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.ropa-plate-sizes-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.ropa-plate-size-label {
+.ropa-plate-detail {
   font-family: var(--font-text);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  color: #3a404a;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-
-/* Cápsula oscura brillante de tallas */
-.ropa-plate-sizes-pill {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  overflow: hidden;
-  border: 1.5px solid #353a44;
-  background: linear-gradient(180deg, #565d68 0%, #242830 50%, #14171d 52%, #313640 100%);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 2px 5px rgba(0, 0, 0, 0.25);
-}
-
-.ropa-size-btn {
-  border: none;
-  border-right: 1px solid rgba(255, 255, 255, 0.14);
-  background: transparent;
-  color: #e4e9f2;
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 5px 10px;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.ropa-size-btn:last-child {
-  border-right: none;
-}
-
-.ropa-size-btn:hover,
-.ropa-size-btn.selected {
-  background: linear-gradient(180deg, #7db6fa 0%, #3774d4 50%, #2254ac 52%, #4c8de6 100%);
-  color: #ffffff;
-}
-
-/* Botón azul brillante estilo Y2K */
-.ropa-glossy-blue-btn {
-  border: 1.5px solid #204076;
-  border-radius: 999px;
-  padding: 6px 16px;
-  background: linear-gradient(180deg, #8cc3fc 0%, #4382df 49%, #255cb6 51%, #5799ee 100%);
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  cursor: pointer;
-  white-space: nowrap;
-  text-shadow: 0 1px 2px rgba(0, 20, 60, 0.6);
-  box-shadow:
-    0 3px 8px rgba(18, 52, 110, 0.36),
-    inset 0 1px 1px rgba(255, 255, 255, 0.8);
-  transition: filter 0.16s ease, transform 0.14s ease;
-}
-
-.ropa-glossy-blue-btn:hover {
-  filter: brightness(1.12);
-  transform: translateY(-1px);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #2c333e;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .ropa-micro-caption {
@@ -1654,233 +1380,22 @@ html, body {
   padding: 0 16px;
 }
 
-/* ================= VISTA LISTA (LIST VIEW) ================= */
-.ropa-list-view {
-  position: relative;
-  z-index: 15;
-  flex: 1;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  padding: 18px 28px 28px 28px;
-  overflow-y: auto;
-}
-
-.ropa-list-panel {
-  width: 100%;
-  max-width: 920px;
-  align-self: flex-start;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1.5px solid rgba(50, 58, 70, 0.35);
-  background: rgba(250, 252, 255, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 18px 40px rgba(14, 24, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-.ropa-list-header {
-  display: grid;
-  grid-template-columns: 2.3fr 1fr 1.2fr 1.3fr;
-  gap: 12px;
-  padding: 12px 20px;
-  background: linear-gradient(180deg, #e7ebf0 0%, #c8cfd9 100%);
-  border-bottom: 1px solid rgba(40, 48, 60, 0.25);
-  font-family: var(--font-display);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 1.6px;
-  color: #2c333e;
-}
-
-.ropa-list-row {
-  display: grid;
-  grid-template-columns: 2.3fr 1fr 1.2fr 1.3fr;
-  gap: 12px;
-  align-items: center;
-  padding: 12px 20px;
-  border-bottom: 1px solid rgba(30, 40, 56, 0.1);
-  transition: background 0.16s ease;
-}
-
-.ropa-list-row:last-child {
-  border-bottom: none;
-}
-
-.ropa-list-row:hover {
-  background: rgba(255, 255, 255, 0.85);
-}
-
-.ropa-list-item-cell {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-}
-
-.ropa-list-thumb {
-  width: 56px;
-  height: 56px;
-  border-radius: 6px;
-  background: radial-gradient(circle, #ffffff 0%, #e4eaf2 100%);
-  border: 1px solid rgba(30, 40, 56, 0.12);
-  padding: 5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.ropa-list-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.ropa-list-name {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  color: #14171d;
-}
-
-.ropa-list-sub {
-  font-family: var(--font-text);
-  font-size: 11.5px;
-  font-weight: 300;
-  color: #535c6b;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ropa-list-col {
-  font-family: var(--font-text);
-  font-size: 12px;
-  font-weight: 600;
-  color: #3c4554;
-}
-
-.ropa-list-sizes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.ropa-list-size-chip {
-  padding: 2px 7px;
-  border-radius: 3px;
-  font-family: var(--font-text);
-  font-size: 10px;
-  font-weight: 600;
-  color: #252b35;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(30, 40, 56, 0.18);
-}
-
-.ropa-list-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.ropa-list-btn {
-  padding: 6px 11px;
-  border-radius: 999px;
-  border: 1px solid #48505c;
-  background: linear-gradient(180deg, #f2f5f9 0%, #cdd4de 100%);
-  color: #16191f;
-  font-family: var(--font-display);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: filter 0.16s ease;
-}
-
-.ropa-list-btn:hover {
-  filter: brightness(0.94);
-}
-
-.ropa-list-btn--blue {
-  border-color: #204076;
-  background: linear-gradient(180deg, #86befb 0%, #3d7bd9 50%, #245ab2 52%, #5495ea 100%);
-  color: #ffffff;
-}
-
 /* Responsive Ropa */
 @media (max-width: 820px) {
-  .ropa-topbar {
-    padding: 38px 14px 0 14px;
-    min-height: 98px;
-    align-items: center;
-  }
-
-  .ropa-title-block {
-    padding-left: 0;
-    margin-top: 0;
-  }
-
-  .ropa-kicker {
-    font-size: 14px;
-    margin-left: 6px;
-    margin-bottom: -4px;
-  }
-
-  .ropa-main-title {
-    font-size: 40px;
-  }
-
-  .ropa-chrome-btn {
-    padding: 6px 13px;
-    font-size: 10.5px;
-  }
-
   .ropa-rack-item {
     width: 240px;
   }
 
   .ropa-plate-bar {
-    gap: 10px;
-    padding: 0 10px;
-  }
-
-  .ropa-chrome-arrow {
-    width: 38px;
-    height: 38px;
-    padding: 4px;
+    padding: 0 12px;
   }
 
   .ropa-metal-plate {
-    padding: 15px 22px 14px 22px;
+    padding: 14px 20px 13px 20px;
   }
 
-  .ropa-plate-bottom {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .ropa-plate-size-label,
   .ropa-micro-caption {
     display: none;
-  }
-
-  .ropa-list-header {
-    display: none;
-  }
-
-  .ropa-list-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .ropa-list-col,
-  .ropa-list-sizes {
-    display: none;
-  }
-
-  .ropa-list-actions {
-    justify-content: flex-start;
   }
 }
 
@@ -1888,7 +1403,7 @@ html, body {
 /* ========================================================
    CURSOR PERSONALIZADO CYBER-CHROME Y ESTELAS (SOLO ESCRITORIO)
    ======================================================== */
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) and (any-pointer: fine) {
   body.has-custom-cursor,
   body.has-custom-cursor * {
     cursor: none !important;
@@ -1974,26 +1489,34 @@ html, body {
   opacity: 0.78;
 }
 
+.cyber-cursor-ring-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .cyber-cursor-ring svg {
   width: 100%;
   height: 100%;
   display: block;
   animation: cursorRingSpin 9s linear infinite;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cyber-cursor-ring.is-hover .cyber-cursor-ring-inner {
+  transform: scale(1.42);
 }
 
 .cyber-cursor-ring.is-hover svg {
-  transform: scale(1.42);
   animation-duration: 3.2s;
 }
 
-.cyber-cursor-ring.is-clicking svg {
+.cyber-cursor-ring.is-clicking .cyber-cursor-ring-inner {
   transform: scale(0.75);
 }
 
 @keyframes cursorRingSpin {
-  from { rotate: 0deg; }
-  to { rotate: 360deg; }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 /* Estela ligera de destellos ✦ al mover el ratón */
@@ -2013,11 +1536,11 @@ html, body {
 @keyframes sparkFade {
   0% {
     opacity: 0.92;
-    transform: translate3d(var(--tx), var(--ty), 0) scale(1) rotate(0deg);
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
   100% {
     opacity: 0;
-    transform: translate3d(var(--tx), calc(var(--ty) + 10px), 0) scale(0.15) rotate(75deg);
+    transform: translate3d(0, 10px, 0) scale(0.15) rotate(75deg);
   }
 }
 
@@ -2038,15 +1561,15 @@ html, body {
 @keyframes tribalBurst {
   0% {
     opacity: 0.95;
-    transform: translate3d(var(--bx), var(--by), 0) scale(0.25) rotate(0deg);
+    transform: scale(0.25) rotate(0deg);
   }
   100% {
     opacity: 0;
-    transform: translate3d(var(--bx), var(--by), 0) scale(1.55) rotate(45deg);
+    transform: scale(1.55) rotate(45deg);
   }
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (any-hover: none) {
   .cyber-cursor,
   .cyber-cursor-ring,
   .cyber-trail-layer {
@@ -2100,9 +1623,9 @@ html, body {
   display: inline-block;
   will-change: transform, color, text-shadow;
   transition:
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--char-i, 0) * 18ms),
-    color 0.24s ease calc(var(--char-i, 0) * 14ms),
-    text-shadow 0.24s ease calc(var(--char-i, 0) * 14ms);
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.24s ease,
+    text-shadow 0.24s ease;
 }
 
 .fx-text-kinetic:hover .fx-char {
@@ -2118,11 +1641,6 @@ html, body {
 .futbol-title.fx-text-kinetic:hover .fx-char {
   color: #ff0d41;
   text-shadow: 0 4px 12px rgba(255, 13, 65, 0.24);
-}
-
-.ropa-main-title.fx-text-kinetic:hover .fx-char {
-  color: #1c58c4;
-  text-shadow: 0 4px 18px rgba(67, 130, 223, 0.45), 0 0 12px rgba(255, 255, 255, 0.9);
 }
 
 .ropa-plate-name.fx-text-kinetic:hover .fx-char {
@@ -2155,19 +1673,10 @@ html, body {
   letter-spacing: 0.01em;
 }
 
-.ropa-kicker.fx-text-shimmer:hover {
-  color: #1c58c4;
-  letter-spacing: 3px;
-}
-
 /* Destello diagonal metálico al pasar sobre botones */
 .fx-btn-sheen {
   position: relative;
   overflow: hidden;
-}
-
-.ropa-home-pill.fx-btn-sheen {
-  position: absolute;
 }
 
 .fx-btn-sheen::after {
@@ -2305,16 +1814,23 @@ html, body {
   position: absolute;
   bottom: 108px;
   width: clamp(135px, 14vw, 200px);
-  height: auto;
-  opacity: 0.14;
   pointer-events: none;
+  will-change: transform;
+  transition: transform 0.24s ease-out;
+}
+
+.ropa-tribal-sigil svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0.14;
   will-change: transform, opacity;
-  transition: transform 0.24s ease-out, opacity 0.3s ease;
   animation: sigilDrift 7.5s ease-in-out infinite;
 }
 
 .ropa-tribal-sigil--left { left: 26px; }
-.ropa-tribal-sigil--right { right: 26px; animation-delay: -3.7s; }
+.ropa-tribal-sigil--right { right: 26px; }
+.ropa-tribal-sigil--right svg { animation-delay: -3.7s; }
 
 .ropa-tribal-sigil .tribal-sigil-core {
   transform-box: fill-box;
@@ -2323,8 +1839,8 @@ html, body {
 }
 
 @keyframes sigilDrift {
-  0%, 100% { opacity: 0.12; translate: 0 0; }
-  50% { opacity: 0.24; translate: 0 -10px; }
+  0%, 100% { opacity: 0.12; transform: translate3d(0, 0, 0); }
+  50% { opacity: 0.24; transform: translate3d(0, -10px, 0); }
 }
 
 @keyframes sigilCorePulse {
@@ -2346,7 +1862,7 @@ html, body {
   .tribal-wing,
   .tribal-swash-float,
   .tribal-draw-line,
-  .ropa-tribal-sigil {
+  .ropa-tribal-sigil svg {
     animation: none !important;
   }
 }

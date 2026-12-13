@@ -730,10 +730,9 @@
   // 6. SECCIÓN ROPA: PERCHERO ARQUEADO 3D (REFERENCIA AFTER)
   // ========================================================
   class RopaRack {
-    constructor(items, audio, onReturnHome) {
+    constructor(items, audio) {
       this.items = items;
       this.audio = audio;
-      this.onReturnHome = onReturnHome;
 
       const initIdx = Math.min(items.length - 1, Math.max(0, CONFIG.ROPA_RACK.INITIAL_INDEX || 0));
       this.currentIndex = initIdx;
@@ -743,7 +742,6 @@
       this.swayAngles = items.map(() => 0);
       this.swayVels = items.map(() => 0);
 
-      this.viewMode = 'rack';
       this.isActive = false;
       this.isDragging = false;
       this.dragMoved = false;
@@ -751,33 +749,25 @@
       this.dragStartPos = 0;
       this.rafId = null;
 
-      this.homeBtn = document.getElementById('ropaHomeBtn');
-      this.btnRack = document.getElementById('ropaBtnRack');
-      this.btnList = document.getElementById('ropaBtnList');
-      this.rackView = document.getElementById('ropaRackView');
-      this.listView = document.getElementById('ropaListView');
       this.rackStage = document.getElementById('ropaRackStage');
       this.rackTrack = document.getElementById('ropaRackTrack');
-      this.listRows = document.getElementById('ropaListRows');
 
-      this.prevBtn = document.getElementById('ropaPrevBtn');
-      this.nextBtn = document.getElementById('ropaNextBtn');
       this.tagType = document.getElementById('ropaTagType');
       this.tagCollection = document.getElementById('ropaTagCollection');
       this.tagName = document.getElementById('ropaTagName');
-      this.tagSizes = document.getElementById('ropaTagSizes');
+      this.tagDetail = document.getElementById('ropaTagDetail');
       this.tagCounter = document.getElementById('ropaTagCounter');
-      this.openHdBtn = document.getElementById('ropaOpenHdBtn');
 
       this.itemNodes = [];
       this.pivotNodes = [];
 
-      this.init();
+      if (this.rackStage && this.rackTrack) {
+        this.init();
+      }
     }
 
     init() {
       this.renderRackItems();
-      this.renderListRows();
       this.updatePlate();
       this.setupEvents();
       this.layoutRack();
@@ -832,7 +822,6 @@
             ${this.buildWireHookSvg(idx)}
             <div class="ropa-garment-frame">
               <img class="ropa-garment-img" src="${this.getImgPath(item)}" alt="${item.name}" decoding="async">
-              <span class="ropa-center-badge">VER EN HD ↗</span>
             </div>
           </div>
         `;
@@ -850,62 +839,6 @@
         this.itemNodes.push(el);
         this.pivotNodes.push(el.querySelector('.ropa-hanger-pivot'));
       });
-    }
-
-    renderListRows() {
-      this.listRows.innerHTML = '';
-
-      this.items.forEach((item, idx) => {
-        const row = document.createElement('div');
-        row.className = 'ropa-list-row';
-        row.innerHTML = `
-          <div class="ropa-list-item-cell">
-            <div class="ropa-list-thumb">
-              <img src="${this.getImgPath(item)}" alt="${item.name}" loading="lazy" decoding="async">
-            </div>
-            <div>
-              <div class="ropa-list-name">${item.name}</div>
-              <div class="ropa-list-sub">${item.detail}</div>
-            </div>
-          </div>
-          <div class="ropa-list-col">${item.collection}</div>
-          <div class="ropa-list-sizes">
-            ${item.sizes.map((s) => `<span class="ropa-list-size-chip">${s}</span>`).join('')}
-          </div>
-          <div class="ropa-list-actions">
-            <button type="button" class="ropa-list-btn" data-action="rack">RACK</button>
-            <button type="button" class="ropa-list-btn ropa-list-btn--blue" data-action="hd">VER HD ↗</button>
-          </div>
-        `;
-
-        row.querySelector('[data-action="rack"]').addEventListener('click', () => {
-          this.setViewMode('rack');
-          this.goToIndex(idx);
-        });
-
-        row.querySelector('[data-action="hd"]').addEventListener('click', () => {
-          this.openItemHd(item);
-        });
-
-        this.listRows.appendChild(row);
-      });
-    }
-
-    setViewMode(mode) {
-      this.viewMode = mode;
-      const isRack = mode === 'rack';
-      this.rackView.classList.toggle('hidden', !isRack);
-      this.listView.classList.toggle('hidden', isRack);
-      this.btnRack.classList.toggle('active', isRack);
-      this.btnList.classList.toggle('active', !isRack);
-      this.btnRack.setAttribute('aria-selected', String(isRack));
-      this.btnList.setAttribute('aria-selected', String(!isRack));
-      this.audio.playButtonClick();
-
-      if (isRack && this.isActive) {
-        this.layoutRack();
-        this.startPhysicsLoop();
-      }
     }
 
     goToIndex(newIndex, playSound = true) {
@@ -929,22 +862,13 @@
       const item = this.items[this.currentIndex];
       if (!item) return;
 
-      this.tagType.textContent = item.typeLabel.toUpperCase();
-      this.tagCollection.textContent = item.collection.toUpperCase();
-      TextHoverFX.setText(this.tagName, item.name.toUpperCase());
-      this.tagCounter.textContent = `${String(this.currentIndex + 1).padStart(2, '0')} / ${String(this.items.length).padStart(2, '0')}`;
-
-      this.tagSizes.innerHTML = item.sizes
-        .map((s, i) => `<button type="button" class="ropa-size-btn ${i === 1 || (item.sizes.length === 1 && i === 0) ? 'selected' : ''}">${s}</button>`)
-        .join('');
-
-      this.tagSizes.querySelectorAll('.ropa-size-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          this.tagSizes.querySelectorAll('.ropa-size-btn').forEach((b) => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          this.audio.playTick();
-        });
-      });
+      if (this.tagType) this.tagType.textContent = item.typeLabel.toUpperCase();
+      if (this.tagCollection) this.tagCollection.textContent = item.collection.toUpperCase();
+      if (this.tagName) TextHoverFX.setText(this.tagName, item.name.toUpperCase());
+      if (this.tagDetail) this.tagDetail.textContent = item.detail;
+      if (this.tagCounter) {
+        this.tagCounter.textContent = `${String(this.currentIndex + 1).padStart(2, '0')} / ${String(this.items.length).padStart(2, '0')}`;
+      }
     }
 
     layoutRack() {
@@ -991,7 +915,7 @@
       if (this.rafId) return;
 
       const tick = () => {
-        if (!this.isActive || this.viewMode !== 'rack') {
+        if (!this.isActive) {
           this.rafId = null;
           return;
         }
@@ -1030,19 +954,6 @@
     }
 
     setupEvents() {
-      if (this.homeBtn) {
-        this.homeBtn.addEventListener('click', () => {
-          this.audio.playButtonClick();
-          if (this.onReturnHome) this.onReturnHome();
-        });
-      }
-
-      this.btnRack.addEventListener('click', () => this.setViewMode('rack'));
-      this.btnList.addEventListener('click', () => this.setViewMode('list'));
-      this.prevBtn.addEventListener('click', () => this.goToIndex(this.currentIndex - 1));
-      this.nextBtn.addEventListener('click', () => this.goToIndex(this.currentIndex + 1));
-      this.openHdBtn.addEventListener('click', () => this.openItemHd(this.items[this.currentIndex]));
-
       // Arrastre interactivo sobre el perchero
       this.rackStage.addEventListener('pointerdown', (e) => {
         if (e.button !== 0 && e.pointerType === 'mouse') return;
@@ -1088,7 +999,7 @@
       // Rueda del ratón
       let wheelLock = false;
       this.rackStage.addEventListener('wheel', (e) => {
-        if (!this.isActive || this.viewMode !== 'rack') return;
+        if (!this.isActive) return;
         e.preventDefault();
         if (wheelLock) return;
         const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
@@ -1101,7 +1012,7 @@
 
       // Teclado en Ropa
       window.addEventListener('keydown', (e) => {
-        if (!this.isActive || this.viewMode !== 'rack') return;
+        if (!this.isActive) return;
         const lightbox = document.getElementById('lightboxModal');
         if (lightbox && !lightbox.classList.contains('hidden')) return;
 
@@ -1111,7 +1022,7 @@
       });
 
       window.addEventListener('resize', () => {
-        if (this.isActive && this.viewMode === 'rack') {
+        if (this.isActive) {
           this.layoutRack();
         }
       });
@@ -1119,7 +1030,7 @@
 
     setActive(active) {
       this.isActive = active;
-      if (active && this.viewMode === 'rack') {
+      if (active) {
         this.layoutRack();
         this.startPhysicsLoop();
       } else {
@@ -1239,7 +1150,7 @@
       el.setAttribute('aria-label', text);
       el.innerHTML = Array.from(text).map((ch, idx) => {
         const safeChar = ch === ' ' ? '&nbsp;' : ch.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        return `<span class="fx-char" style="--char-i:${idx}" aria-hidden="true">${safeChar}</span>`;
+        return `<span class="fx-char" style="transition-delay:${idx * 18}ms" aria-hidden="true">${safeChar}</span>`;
       }).join('');
     }
   };
@@ -1254,7 +1165,7 @@
         this.cursorEl &&
         this.ringEl &&
         this.trailLayer &&
-        window.matchMedia('(hover: hover) and (pointer: fine)').matches
+        window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches
       );
       if (!this.enabled) return;
 
@@ -1277,7 +1188,7 @@
 
     setupEvents() {
       window.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
+        if (e.pointerType === 'touch') return;
         this.targetX = e.clientX;
         this.targetY = e.clientY;
 
@@ -1314,7 +1225,7 @@
       });
 
       window.addEventListener('pointerdown', (e) => {
-        if (e.pointerType !== 'mouse') return;
+        if (e.pointerType === 'touch') return;
         this.cursorEl.classList.add('is-clicking');
         this.ringEl.classList.add('is-clicking');
         if (e.target && e.target.closest && e.target.closest(this.dragSelector)) {
@@ -1333,8 +1244,8 @@
       if (this.trailLayer.childElementCount >= CONFIG.FX.TRAIL_MAX_PARTICLES) return;
       const spark = document.createElement('div');
       spark.className = 'cyber-trail-spark';
-      spark.style.setProperty('--tx', `${x.toFixed(1)}px`);
-      spark.style.setProperty('--ty', `${y.toFixed(1)}px`);
+      spark.style.left = `${x.toFixed(1)}px`;
+      spark.style.top = `${y.toFixed(1)}px`;
       spark.innerHTML = `
         <svg viewBox="0 0 16 16" fill="none">
           <path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z" fill="#ffffff" stroke="#0d1016" stroke-width="1"/>
@@ -1347,8 +1258,8 @@
     spawnTribalBurst(x, y) {
       const burst = document.createElement('div');
       burst.className = 'cyber-click-burst';
-      burst.style.setProperty('--bx', `${x.toFixed(1)}px`);
-      burst.style.setProperty('--by', `${y.toFixed(1)}px`);
+      burst.style.left = `${x.toFixed(1)}px`;
+      burst.style.top = `${y.toFixed(1)}px`;
       burst.innerHTML = `
         <svg viewBox="0 0 64 64" fill="none">
           <path d="M32 2 C34 22 42 30 62 32 C42 34 34 42 32 62 C30 42 22 34 2 32 C22 30 30 22 32 2 Z" stroke="#ff0d41" stroke-width="1.8" fill="none"/>
@@ -1389,14 +1300,14 @@
   class TribalAnimator {
     constructor() {
       this.nodes = Array.from(document.querySelectorAll('[data-tribal-parallax]'));
-      if (!this.nodes.length || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      if (!this.nodes.length || !window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches) return;
 
       this.nx = 0;
       this.ny = 0;
       this.rafId = null;
 
       window.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
+        if (e.pointerType === 'touch') return;
         this.nx = (e.clientX / window.innerWidth) - 0.5;
         this.ny = (e.clientY / window.innerHeight) - 0.5;
 
@@ -1429,11 +1340,8 @@
     setupLightbox();
     setupFutbolGallery();
 
-    let navigateTo = null;
-    const ropaRack = new RopaRack(ROPA_DATA, audio, () => {
-      if (navigateTo) navigateTo('portadas');
-    });
-    navigateTo = setupNavigation(ropaRack, coverFlow);
+    const ropaRack = new RopaRack(ROPA_DATA, audio);
+    setupNavigation(ropaRack, coverFlow);
   });
 
 })();
