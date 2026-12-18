@@ -281,6 +281,15 @@ const ROPA_DATA = [
     file: '4.png'
   },
   {
+    id: 'tsuki-wisdom-faith',
+    name: 'Wisdom & Faith Tee',
+    typeLabel: 'Camiseta',
+    collection: '7suki Studios',
+    year: '2024',
+    detail: 'Blanco óptico · Estampado turquesa con paloma en vuelo y lettering caligráfico Wisdom & Faith.',
+    file: '11.png'
+  },
+  {
     id: 'tsuki-racing-club',
     name: '7suki Racing Club Tee',
     typeLabel: 'Camiseta',
@@ -288,6 +297,15 @@ const ROPA_DATA = [
     year: '2024',
     detail: 'Negro · Estética motorsport japonesa con tipografía cromada rosa y deportivo.',
     file: '5.png'
+  },
+  {
+    id: 'cruzzi-922-928',
+    name: 'Cruzzi 922 928 Tee',
+    typeLabel: 'Camiseta',
+    collection: 'Bootleg Series',
+    year: '2024',
+    detail: 'Negro lavado · Collage bootleg de Cruz Cafuné en azul eléctrico, 922 928 y tipografía stencil.',
+    file: '7.png'
   },
   {
     id: 'tsuki-forever',
@@ -299,6 +317,15 @@ const ROPA_DATA = [
     file: '2.png'
   },
   {
+    id: 'duki-bootleg',
+    name: 'Duki Bootleg Tee',
+    typeLabel: 'Camiseta',
+    collection: 'Bootleg Series',
+    year: '2024',
+    detail: 'Negro · Collage vintage de Duki con tipografía degradada púrpura y estética rap tee.',
+    file: '8.png'
+  },
+  {
     id: 'tsuki-szn',
     name: 'Tsuki SZN Tee',
     typeLabel: 'Camiseta',
@@ -306,6 +333,24 @@ const ROPA_DATA = [
     year: '2024',
     detail: 'Lila · Estampado monocromo rosa con ilustración arquitectónica y lettering bubble.',
     file: '3.png'
+  },
+  {
+    id: 'midnight-racing-club',
+    name: 'Midnight Racing Club Tee',
+    typeLabel: 'Camiseta',
+    collection: 'Midnight Club',
+    year: '2024',
+    detail: 'Negro · Street racing JDM con Subaru Impreza azul, cromo metálico y brillo neón.',
+    file: '9.png'
+  },
+  {
+    id: 'outsiders-never-insiders',
+    name: 'Outsiders Tee',
+    typeLabel: 'Camiseta',
+    collection: 'Outsiders',
+    year: '2024',
+    detail: 'Blanco óptico · Gráfica grunge con pantera rugiendo, collar Never Insiders y acentos carmesí.',
+    file: '10.png'
   },
   {
     id: 'tsuki-eyes',
@@ -324,7 +369,7 @@ const CONFIG = {
     TICK_DEGREES: 22
   },
   ROPA_RACK: {
-    INITIAL_INDEX: 3, // Inicia en Tsuki Forever Tee (blanca) con camisetas oscuras a la izquierda y derecha
+    INITIAL_INDEX: 5, // Inicia en Tsuki Forever Tee (blanca) en el centro del perchero con prendas oscuras a ambos lados
     SPRING_K: 0.14,
     DAMPING: 0.82,
     SWAY_FACTOR: 0.48,
@@ -334,7 +379,6 @@ const CONFIG = {
     CURSOR_LERP: 0.22,
     CURSOR_RING_LERP: 0.13,
     TRAIL_MIN_DIST: 26,
-    TRAIL_MAX_PARTICLES: 14,
-    TRIBAL_PARALLAX_PX: 16
+    TRAIL_MAX_PARTICLES: 14
   }
 };

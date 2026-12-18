@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Doso portfolio</title>
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=19">
   <link rel="icon" href="static/icono.png">
 </head>
 <body>
@@ -15,20 +15,6 @@
        ======================================================== -->
   <main class="desktop-coverflow-wrapper" id="desktopView">
 
-    <!-- Tribales cyber-Y2K ambientales en esquinas (sutiles, con parallax) -->
-    <div class="tribal-ambient-layer" aria-hidden="true">
-      <svg class="tribal-corner tribal-corner--tl" data-tribal-parallax="14" viewBox="0 0 260 120" fill="none">
-        <path class="tribal-blade" d="M8 18 C54 14 96 30 132 58 C102 46 72 44 40 52 C68 62 94 78 118 104 C82 88 46 82 14 90 C36 66 42 42 8 18 Z" fill="currentColor"/>
-        <path class="tribal-stroke" d="M124 44 C162 28 206 24 252 36 C214 42 178 52 146 72" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-        <path class="tribal-star" d="M158 20 L162 30 L172 34 L162 38 L158 48 L154 38 L144 34 L154 30 Z" fill="currentColor"/>
-      </svg>
-      <svg class="tribal-corner tribal-corner--tr" data-tribal-parallax="14" viewBox="0 0 260 120" fill="none">
-        <path class="tribal-blade" d="M252 18 C206 14 164 30 128 58 C158 46 188 44 220 52 C192 62 166 78 142 104 C178 88 214 82 246 90 C224 66 218 42 252 18 Z" fill="currentColor"/>
-        <path class="tribal-stroke" d="M136 44 C98 28 54 24 8 36 C46 42 82 52 114 72" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-        <path class="tribal-star" d="M102 20 L106 30 L116 34 L106 38 L102 48 L98 38 L88 34 L98 30 Z" fill="currentColor"/>
-      </svg>
-    </div>
-
     <div class="cf-viewport" id="cfViewport">
       
       <!-- Contenedor 3D de las portadas -->
@@ -36,17 +22,9 @@
         <!-- Generado dinámicamente con app.js -->
       </div>
 
-      <!-- TÍTULO Y ARTISTA (Con animación cinética al pasar el ratón y acentos tribales) -->
+      <!-- TÍTULO Y ARTISTA (Con animación cinética al pasar el ratón) -->
       <div class="cf-album-badge" id="cfAlbumBadge">
-        <div class="cf-badge-row">
-          <svg class="tribal-wing tribal-wing--left" viewBox="0 0 88 24" fill="none" aria-hidden="true">
-            <path d="M86 12 C62 12 42 4 12 2 C28 10 30 14 2 18 C34 18 58 14 86 12 Z" fill="currentColor"/>
-          </svg>
-          <h2 class="badge-artist fx-text-kinetic" id="cfCurrentArtist" data-fx-text="wave">Artista</h2>
-          <svg class="tribal-wing tribal-wing--right" viewBox="0 0 88 24" fill="none" aria-hidden="true">
-            <path d="M2 12 C26 12 46 4 76 2 C60 10 58 14 86 18 C54 18 30 14 2 12 Z" fill="currentColor"/>
-          </svg>
-        </div>
+        <h2 class="badge-artist fx-text-kinetic" id="cfCurrentArtist" data-fx-text="wave">Artista</h2>
         <h3 class="badge-title fx-text-shimmer" id="cfCurrentTitle">Título del Álbum</h3>
       </div>
 
@@ -114,7 +92,6 @@
           <div class="classic-tracklist-view hidden" id="classicTracklistView">
             <div class="classic-view-header">
               <span id="classicTracklistTitle">Canciones</span>
-              <button class="classic-hd-btn" id="classicHdBtn">Ver HD</button>
             </div>
             <div class="classic-description-box" id="classicDescBox">
               <!-- Descripción del proyecto -->
@@ -180,41 +157,6 @@
 
   </main>
 
-
-  <!-- ========================================================
-       3. MODAL LIGHTBOX HD (VER PORTADA COMPLETA 3000x3000px)
-       ======================================================== -->
-  <div class="lightbox-modal hidden" id="lightboxModal">
-    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
-    <div class="lightbox-content">
-      <div class="lightbox-header">
-        <div class="lightbox-title-wrap">
-          <h2 id="lightboxTitle">Título</h2>
-          <span id="lightboxArtist" class="lightbox-sub">Artista</span>
-        </div>
-        <div class="lightbox-actions">
-          <a id="lightboxDownloadBtn" href="#" download class="lightbox-btn" target="_blank" title="Descargar original">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Descargar HD</span>
-          </a>
-          <button id="lightboxCloseBtn" class="lightbox-btn close-btn" title="Cerrar">✕</button>
-        </div>
-      </div>
-
-      <div class="lightbox-image-wrapper">
-        <img id="lightboxImage" src="" alt="Portada original">
-      </div>
-
-      <div class="lightbox-footer">
-        <p id="lightboxDescription">Descripción del proyecto</p>
-      </div>
-    </div>
-  </div>
-
   <!-- ========================================================
        SECCIÓN: FÚTBOL (DISEÑOS GRANDES EN CUATRO COLUMNAS)
        ======================================================== -->
@@ -222,17 +164,10 @@
     <div class="futbol-content-wrap">
       <!-- Encabezado / Explicación del proyecto -->
       <header class="futbol-header">
-        <div class="futbol-title-row">
-          <svg class="tribal-wing tribal-wing--dark tribal-wing--left" viewBox="0 0 88 24" fill="none" aria-hidden="true">
-            <path d="M86 12 C62 12 42 4 12 2 C28 10 30 14 2 18 C34 18 58 14 86 12 Z" fill="currentColor"/>
-          </svg>
-          <h1 class="futbol-title fx-text-kinetic" data-fx-text="wave">DISEÑO DEPORTIVO / FÚTBOL</h1>
-          <svg class="tribal-wing tribal-wing--dark tribal-wing--right" viewBox="0 0 88 24" fill="none" aria-hidden="true">
-            <path d="M2 12 C26 12 46 4 76 2 C60 10 58 14 86 18 C54 18 30 14 2 12 Z" fill="currentColor"/>
-          </svg>
-        </div>
+        <img class="futbol-crest" src="static/futbol/escudo.png" alt="Escudo" decoding="async">
+        <h1 class="futbol-title fx-text-kinetic" data-fx-text="wave">PROYECTO SNJ</h1>
         <p class="futbol-description fx-text-shimmer">
-          Colección de diseños gráficos, creatividades para redes sociales, matchdays y conceptos visuales desarrollados para proyectos deportivos y clubes de fútbol. Exploración de tipografía dinámica, jerarquía visual y composición de alto impacto.
+          Trabajo realizado para el club de fútbol SNJ, en el que llevo siendo el diseñador durante tres años.
         </p>
       </header>
 
@@ -249,65 +184,40 @@
        SECCIÓN: ROPA (PERCHERO INTERACTIVO ESTILO AFTER)
        ======================================================== -->
   <section class="section-ropa hidden" id="ropaView" aria-label="Colección de ropa">
-    <!-- Fondo Frutiger Aero / Y2K: cielo azul, haz de luz, suelo halftone y trazos negros -->
+    <!-- Fondo atardecer morado y naranja + haz de luz + suelo halftone -->
     <div class="ropa-backdrop" aria-hidden="true">
       <div class="ropa-sky-layer"></div>
       <div class="ropa-sunbeam"></div>
       <div class="ropa-center-radiance"></div>
       <div class="ropa-halftone-floor"></div>
-
-      <!-- Swashes orgánicos negros + emblemas cyber-tribales animados (referencia AFTER + Y2K) -->
-      <svg class="ropa-swashes-svg" data-tribal-parallax="18" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice">
-        <path class="tribal-swash-float" d="M -40 420 C 12 215 74 75 162 -40 C 126 88 60 236 12 378 C -2 416 -12 452 -24 478 Z" fill="#07080a"/>
-        <path class="tribal-swash-float tribal-swash-float--slow" d="M 795 -30 C 664 68 656 248 746 368 C 808 452 932 430 1048 338 C 1112 286 1154 218 1178 152 C 1140 232 1074 306 994 356 C 896 416 804 418 756 344 C 686 234 694 78 818 -30 Z" fill="#07080a"/>
-        <path class="tribal-draw-line" d="M -40 162 C 215 36 565 42 835 222 C 978 318 1094 324 1235 182" fill="none" stroke="#07080a" stroke-width="2.4" stroke-opacity="0.88"/>
-        <path class="tribal-draw-line tribal-draw-line--delay" d="M 12 -20 C 128 190 298 292 488 186 C 612 118 748 148 888 290" fill="none" stroke="#07080a" stroke-width="1.6" stroke-opacity="0.72"/>
-        <path class="tribal-draw-line tribal-draw-line--delay2" d="M 418 -40 C 386 132 332 278 198 398 C 122 464 48 504 -30 522" fill="none" stroke="#07080a" stroke-width="2.2" stroke-opacity="0.82"/>
-        <path class="tribal-swash-float" d="M 555 490 C 455 612 374 758 344 920 C 330 778 408 625 555 490 Z" fill="#07080a"/>
-        <path class="tribal-swash-float tribal-swash-float--slow" d="M 852 102 C 896 82 958 128 974 182 C 986 226 1046 256 1080 296 C 1024 288 962 264 936 214 C 916 178 854 162 842 132 C 836 116 840 107 852 102 Z" fill="#07080a"/>
-      </svg>
-
-      <!-- Emblemas cyber-tribales Y2K animados flotando en los flancos -->
-      <div class="ropa-tribal-sigil ropa-tribal-sigil--left" data-tribal-parallax="24">
-        <svg viewBox="0 0 220 140" fill="none">
-          <path class="tribal-sigil-path" d="M18 72 C56 54 94 34 118 10 C112 38 118 52 146 60 C118 68 108 82 114 118 C92 92 64 82 18 72 Z" fill="#090b0f"/>
-          <path class="tribal-sigil-path" d="M126 60 C154 44 182 40 212 46 C188 56 172 64 160 76 C176 80 194 88 206 104 C178 96 150 86 126 60 Z" fill="#090b0f"/>
-          <circle class="tribal-sigil-core" cx="116" cy="64" r="7" fill="#4f96f2"/>
-        </svg>
-      </div>
-      <div class="ropa-tribal-sigil ropa-tribal-sigil--right" data-tribal-parallax="24">
-        <svg viewBox="0 0 220 140" fill="none">
-          <path class="tribal-sigil-path" d="M202 72 C164 54 126 34 102 10 C108 38 102 52 74 60 C102 68 112 82 106 118 C128 92 156 82 202 72 Z" fill="#090b0f"/>
-          <path class="tribal-sigil-path" d="M94 60 C66 44 38 40 8 46 C32 56 48 64 60 76 C44 80 26 88 14 104 C42 96 70 86 94 60 Z" fill="#090b0f"/>
-          <circle class="tribal-sigil-core" cx="104" cy="64" r="7" fill="#4f96f2"/>
-        </svg>
-      </div>
     </div>
 
     <!-- PERCHERO ARQUEADO EN PERSPECTIVA 3D -->
     <div class="ropa-rack-view" id="ropaRackView">
-      <!-- Barra metálica curva arqueada hacia arriba -->
-      <div class="ropa-rod-wrap" aria-hidden="true">
-        <svg class="ropa-rod-svg" viewBox="0 0 1440 72" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="ropaRodChrome" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#2c3037"/>
-              <stop offset="28%" stop-color="#e9edf2"/>
-              <stop offset="52%" stop-color="#8b929d"/>
-              <stop offset="78%" stop-color="#23262c"/>
-              <stop offset="100%" stop-color="#5d636d"/>
-            </linearGradient>
-          </defs>
-          <path d="M -20 56 Q 720 6 1460 56" fill="none" stroke="rgba(12,18,28,0.2)" stroke-width="14" stroke-linecap="round"/>
-          <path d="M -20 52 Q 720 2 1460 52" fill="none" stroke="url(#ropaRodChrome)" stroke-width="9.5" stroke-linecap="round"/>
-          <path d="M -20 49.5 Q 720 -0.5 1460 49.5" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div>
+      <div class="ropa-rack-assembly" id="ropaRackAssembly">
+        <!-- Barra metálica curva arqueada hacia arriba -->
+        <div class="ropa-rod-wrap" aria-hidden="true">
+          <svg class="ropa-rod-svg" viewBox="0 0 1440 72" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="ropaRodChrome" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#2c3037"/>
+                <stop offset="28%" stop-color="#e9edf2"/>
+                <stop offset="52%" stop-color="#8b929d"/>
+                <stop offset="78%" stop-color="#23262c"/>
+                <stop offset="100%" stop-color="#5d636d"/>
+              </linearGradient>
+            </defs>
+            <path d="M -20 56 Q 720 6 1460 56" fill="none" stroke="rgba(12,18,28,0.2)" stroke-width="14" stroke-linecap="round"/>
+            <path d="M -20 52 Q 720 2 1460 52" fill="none" stroke="url(#ropaRodChrome)" stroke-width="9.5" stroke-linecap="round"/>
+            <path d="M -20 49.5 Q 720 -0.5 1460 49.5" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
 
-      <!-- Escenario 3D arrastrable de prendas colgando -->
-      <div class="ropa-rack-stage" id="ropaRackStage" aria-label="Perchero interactivo de ropa">
-        <div class="ropa-rack-track" id="ropaRackTrack">
-          <!-- Generado dinámicamente desde ROPA_DATA -->
+        <!-- Escenario 3D arrastrable de prendas colgando -->
+        <div class="ropa-rack-stage" id="ropaRackStage" aria-label="Perchero interactivo de ropa">
+          <div class="ropa-rack-track" id="ropaRackTrack">
+            <!-- Generado dinámicamente desde ROPA_DATA -->
+          </div>
         </div>
       </div>
 
@@ -330,7 +240,7 @@
       </div>
 
       <p class="ropa-micro-caption">
-        © 2026 DOSO · ARCHIVO ROPA · <span id="ropaTagCounter">04 / 06</span> · ARRASTRA O PULSA LA PRENDA CENTRAL
+        © 2026 DOSO · ARCHIVO ROPA · <span id="ropaTagCounter">06 / 11</span> · ARRASTRA O USA LAS FLECHAS PARA NAVEGAR
       </p>
     </div>
   </section>
@@ -369,7 +279,7 @@
   </div>
 
   <!-- SCRIPTS -->
-  <script src="constants.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <script src="constants.js?v=18"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

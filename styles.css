@@ -525,18 +525,6 @@ html, body {
   font-weight: 700;
 }
 
-.classic-hd-btn {
-  background: #0a84ff;
-  border: none;
-  color: #fff;
-  font-family: var(--font-text);
-  font-size: 10px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
 .classic-description-box {
   font-family: var(--font-text);
   font-size: 10.5px;
@@ -675,129 +663,6 @@ html, body {
   line-height: 1.4;
 }
 
-/* ================= MODAL LIGHTBOX HD ================= */
-.lightbox-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  animation: fadeIn 0.25s ease;
-}
-
-.lightbox-backdrop {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-.lightbox-content {
-  position: relative;
-  z-index: 10;
-  max-width: 900px;
-  max-height: 94vh;
-  display: flex;
-  flex-direction: column;
-  background: #141418;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
-}
-
-.lightbox-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  color: #fff;
-}
-
-.lightbox-title-wrap h2 {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.lightbox-sub {
-  font-family: var(--font-text);
-  font-size: 12px;
-  font-weight: 500;
-  color: #888;
-}
-
-.lightbox-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.lightbox-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  font-family: var(--font-text);
-  font-size: 12px;
-  font-weight: 600;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.2s;
-}
-
-.lightbox-btn:hover {
-  background: rgba(255, 255, 255, 0.25);
-}
-
-.lightbox-btn.close-btn {
-  font-size: 14px;
-  padding: 5px 11px;
-  border-radius: 50%;
-}
-
-.lightbox-image-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #000;
-  padding: 8px;
-  overflow: hidden;
-}
-
-.lightbox-image-wrapper img {
-  max-width: 100%;
-  max-height: 68vh;
-  object-fit: contain;
-  border-radius: 4px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.8);
-}
-
-.lightbox-footer {
-  padding: 12px 18px;
-  background: #111115;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-family: var(--font-text);
-  font-size: 12px;
-  font-weight: 300;
-  color: #bbb;
-  line-height: 1.4;
-}
-
 @keyframes fadeIn {
   from { opacity: 0; transform: scale(0.97); }
   to { opacity: 1; transform: scale(1); }
@@ -832,6 +697,7 @@ html, body {
    SECCIÓN FÚTBOL (GALERÍA DISPUESTA EN CUATRO COLUMNAS)
    ======================================================== */
 .section-futbol {
+  --futbol-gap: clamp(16px, 1.5vw, 26px);
   position: fixed;
   top: 0;
   left: 0;
@@ -844,7 +710,7 @@ html, body {
   z-index: 50;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 16px 8px 48px 8px;
+  padding: 36px clamp(20px, 3vw, 48px) 64px clamp(20px, 3vw, 48px);
   -webkit-overflow-scrolling: touch;
 }
 
@@ -852,27 +718,40 @@ html, body {
   width: 100%;
   max-width: 100%;
   margin: 0;
-  padding: 0 4px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
 .futbol-header {
-  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(40px, 6vh, 80px);
+  margin-bottom: clamp(64px, 9vh, 110px);
   padding: 0 16px;
   max-width: 900px;
   text-align: center;
 }
 
+.futbol-crest {
+  width: clamp(88px, 7.5vw, 128px);
+  height: auto;
+  display: block;
+  margin: 0 auto 24px auto;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+}
+
 .futbol-title {
   font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 900;
+  letter-spacing: 1px;
   color: #111111;
   text-transform: uppercase;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .futbol-description {
@@ -887,14 +766,14 @@ html, body {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  gap: 6px;
+  gap: var(--futbol-gap);
   width: 100%;
 }
 
 .futbol-column {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--futbol-gap);
   flex: 1;
   min-width: 0;
 }
@@ -903,7 +782,6 @@ html, body {
   width: 100%;
   background: #f0f0f0;
   overflow: hidden;
-  cursor: pointer;
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -919,32 +797,25 @@ html, body {
   image-rendering: -webkit-optimize-contrast;
 }
 
-@media (max-width: 1100px) {
-  .futbol-gallery-container {
-    gap: 6px;
-  }
-
-  .futbol-column {
-    gap: 6px;
-  }
-}
-
 @media (max-width: 900px) {
   .section-futbol {
-    padding: 12px 4px 48px 4px;
-  }
-
-  .futbol-content-wrap {
-    padding: 0 2px;
+    --futbol-gap: 14px;
+    padding: 24px 14px 56px 14px;
   }
 
   .futbol-header {
-    margin-bottom: 14px;
+    margin-top: 28px;
+    margin-bottom: 48px;
     padding: 0 10px;
   }
 
+  .futbol-crest {
+    width: 82px;
+    margin-bottom: 18px;
+  }
+
   .futbol-title {
-    font-size: 18px;
+    font-size: 26px;
   }
 
   .futbol-description {
@@ -954,24 +825,21 @@ html, body {
   .futbol-gallery-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
   }
 
   .futbol-column {
     width: 100%;
     max-width: 100%;
-    gap: 6px;
   }
 }
 
 @media (max-width: 540px) {
   .section-futbol {
-    padding: 10px 4px 44px 4px;
+    padding: 20px 12px 48px 12px;
   }
 
   .futbol-gallery-container {
     grid-template-columns: 1fr;
-    gap: 6px;
   }
 }
 
@@ -1045,7 +913,7 @@ html, body {
 
 /* ========================================================
    SECCIÓN ROPA: PERCHERO INTERACTIVO (REFERENCIA AFTER)
-   Cielo azul + haz solar + swashes negros + barra arqueada +
+   Cielo atardecer morado y naranja + haz solar + barra arqueada +
    prendas en perspectiva 3D + placa de aluminio con remaches
    ======================================================== */
 .section-ropa {
@@ -1077,46 +945,51 @@ html, body {
   inset: 0;
   background: linear-gradient(
     180deg,
-    #58b2f7 0%,
-    #88cbfa 17%,
-    #c3e5fd 33%,
-    #eef7ff 47%,
-    #ffffff 57%,
+    #3f1d6b 0%,
+    #64308c 11%,
+    #944496 22%,
+    #c95e89 33%,
+    #eb8163 44%,
+    #f9ae83 54%,
+    #ffd7ba 64%,
+    #fff1e6 74%,
+    #ffffff 86%,
     #ffffff 100%
   );
 }
 
 .ropa-sunbeam {
   position: absolute;
-  top: -18%;
-  right: -8%;
-  width: 78vw;
-  height: 180px;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.72) 45%,
-    rgba(255, 255, 255, 0.96) 72%,
-    rgba(255, 255, 255, 0.85) 100%
+  top: -22%;
+  right: -14%;
+  width: 90vw;
+  height: 360px;
+  background: radial-gradient(
+    ellipse at 65% 50%,
+    rgba(255, 238, 214, 0.58) 0%,
+    rgba(255, 206, 158, 0.34) 38%,
+    rgba(255, 186, 142, 0.12) 64%,
+    rgba(255, 186, 142, 0) 82%
   );
-  transform: rotate(-33deg);
-  filter: blur(10px);
+  transform: rotate(-28deg);
+  filter: blur(42px);
 }
 
 .ropa-center-radiance {
   position: absolute;
-  top: 32%;
-  left: 44%;
-  width: 620px;
-  height: 440px;
+  top: 48%;
+  left: 50%;
+  width: min(1100px, 115vw);
+  height: 68vh;
   transform: translate(-50%, -50%);
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(255, 255, 255, 0.72) 38%,
-    rgba(182, 224, 255, 0.25) 68%,
-    transparent 100%
+    rgba(255, 250, 244, 0.56) 0%,
+    rgba(255, 236, 218, 0.28) 36%,
+    rgba(255, 204, 172, 0.08) 66%,
+    rgba(255, 204, 172, 0) 100%
   );
+  filter: blur(24px);
 }
 
 .ropa-halftone-floor {
@@ -1125,18 +998,10 @@ html, body {
   right: 0;
   bottom: 0;
   height: 50%;
-  background-image: radial-gradient(circle, rgba(162, 174, 190, 0.34) 1.3px, transparent 1.3px);
+  background-image: radial-gradient(circle, rgba(154, 134, 146, 0.26) 1.3px, transparent 1.3px);
   background-size: 7px 7px;
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.9) 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.9) 100%);
-}
-
-.ropa-swashes-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 14%, rgba(0, 0, 0, 0.45) 58%, rgba(0, 0, 0, 0.85) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 14%, rgba(0, 0, 0, 0.45) 58%, rgba(0, 0, 0, 0.85) 100%);
 }
 
 /* ================= VISTA PERCHERO ARQUEADO 3D ================= */
@@ -1148,8 +1013,26 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(22px, 4.5vh, 48px) 0 12px 0;
+  padding: 0 0 14px 0;
   min-height: 0;
+}
+
+/* Conjunto barra + camisetas centrado verticalmente */
+.ropa-rack-assembly {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.ropa-rack-assembly:active {
+  cursor: grabbing;
 }
 
 /* Barra metálica curva superior */
@@ -1171,14 +1054,14 @@ html, body {
 .ropa-rack-stage {
   position: relative;
   width: 100%;
-  flex: 1;
-  min-height: 240px;
+  flex: 0 0 auto;
+  height: min(calc(clamp(290px, 31vw, 440px) * 0.78125 + 42px), calc(52vh + 42px));
   margin-top: -46px;
   perspective: 1150px;
-  perspective-origin: 50% 42%;
+  perspective-origin: 50% 45%;
   cursor: grab;
   touch-action: pan-y;
-  overflow: hidden;
+  overflow: visible;
   z-index: 12;
 }
 
@@ -1382,6 +1265,10 @@ html, body {
 
 /* Responsive Ropa */
 @media (max-width: 820px) {
+  .ropa-rack-stage {
+    height: min(calc(240px * 0.78125 + 42px), calc(52vh + 42px));
+  }
+
   .ropa-rack-item {
     width: 240px;
   }
@@ -1544,31 +1431,6 @@ html, body {
   }
 }
 
-/* Explosión tribal sutil al hacer clic */
-.cyber-click-burst {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 64px;
-  height: 64px;
-  margin-left: -32px;
-  margin-top: -32px;
-  pointer-events: none;
-  will-change: transform, opacity;
-  animation: tribalBurst 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes tribalBurst {
-  0% {
-    opacity: 0.95;
-    transform: scale(0.25) rotate(0deg);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.55) rotate(45deg);
-  }
-}
-
 @media (any-hover: none) {
   .cyber-cursor,
   .cyber-cursor-ring,
@@ -1588,29 +1450,10 @@ html, body {
   gap: 3px;
 }
 
-.cf-badge-row {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  pointer-events: auto;
-}
-
+.cf-album-badge .badge-artist,
 .cf-album-badge .badge-title {
   display: inline-block;
   pointer-events: auto;
-}
-
-.futbol-title-row {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-bottom: 8px;
-}
-
-.futbol-title-row .futbol-title {
-  margin-bottom: 0;
 }
 
 /* Letras individuales con onda cinética + inclinación cyber al hacer hover */
@@ -1696,173 +1539,8 @@ html, body {
   left: 145%;
 }
 
-
-/* ========================================================
-   ANIMACIONES DE TRIBALES Y2K / CYBERSIGILISMO
-   ======================================================== */
-/* 1. Tribales ambientales en Cover Flow */
-.tribal-ambient-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 6;
-  overflow: hidden;
-}
-
-.tribal-corner {
-  position: absolute;
-  top: 18px;
-  width: clamp(160px, 16vw, 240px);
-  height: auto;
-  color: rgba(235, 240, 248, 0.2);
-  will-change: transform, opacity;
-  transition: transform 0.22s ease-out;
-  animation: tribalBreath 6.5s ease-in-out infinite;
-}
-
-.tribal-corner--tl { left: 22px; }
-.tribal-corner--tr { right: 22px; animation-delay: -3.2s; }
-
-.tribal-corner .tribal-star {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: tribalStarPulse 4.2s ease-in-out infinite;
-}
-
-@keyframes tribalBreath {
-  0%, 100% { opacity: 0.16; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.08)); }
-  50% { opacity: 0.32; filter: drop-shadow(0 0 14px rgba(255, 13, 65, 0.32)); }
-}
-
-@keyframes tribalStarPulse {
-  0%, 100% { transform: scale(0.92) rotate(0deg); }
-  50% { transform: scale(1.18) rotate(45deg); }
-}
-
-/* 2. Alas tribales que flanquean títulos y se abren al hacer hover */
-.tribal-wing {
-  width: 66px;
-  height: 18px;
-  color: rgba(255, 255, 255, 0.48);
-  flex-shrink: 0;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease, filter 0.28s ease;
-  animation: wingIdle 4.8s ease-in-out infinite;
-}
-
-.tribal-wing--dark {
-  color: rgba(20, 23, 29, 0.34);
-}
-
-.cf-badge-row:hover .tribal-wing--left,
-.futbol-title-row:hover .tribal-wing--left {
-  transform: translateX(-8px) scale(1.12);
-  color: #ff0d41;
-  filter: drop-shadow(0 0 10px rgba(255, 13, 65, 0.55));
-}
-
-.cf-badge-row:hover .tribal-wing--right,
-.futbol-title-row:hover .tribal-wing--right {
-  transform: translateX(8px) scale(1.12);
-  color: #ff0d41;
-  filter: drop-shadow(0 0 10px rgba(255, 13, 65, 0.55));
-}
-
-@keyframes wingIdle {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 0.9; }
-}
-
-/* 3. Swashes y emblemas cyber-tribales animados en Ropa */
-.ropa-swashes-svg {
-  will-change: transform;
-  transition: transform 0.24s ease-out;
-}
-
-.tribal-swash-float {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: swashFloat 8.5s ease-in-out infinite;
-}
-
-.tribal-swash-float--slow {
-  animation-duration: 11.5s;
-  animation-delay: -3.5s;
-}
-
-@keyframes swashFloat {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(1.1deg); }
-}
-
-.tribal-draw-line {
-  stroke-dasharray: 1400;
-  stroke-dashoffset: 0;
-  animation: tribalLineFlow 9s ease-in-out infinite;
-}
-
-.tribal-draw-line--delay { animation-delay: -3s; }
-.tribal-draw-line--delay2 { animation-delay: -6s; }
-
-@keyframes tribalLineFlow {
-  0% { stroke-dashoffset: 0; stroke-opacity: 0.85; }
-  50% { stroke-dashoffset: 90; stroke-opacity: 0.48; }
-  100% { stroke-dashoffset: 0; stroke-opacity: 0.85; }
-}
-
-/* Emblemas cyber-tribales flotantes en los flancos de Ropa */
-.ropa-tribal-sigil {
-  position: absolute;
-  bottom: 108px;
-  width: clamp(135px, 14vw, 200px);
-  pointer-events: none;
-  will-change: transform;
-  transition: transform 0.24s ease-out;
-}
-
-.ropa-tribal-sigil svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  opacity: 0.14;
-  will-change: transform, opacity;
-  animation: sigilDrift 7.5s ease-in-out infinite;
-}
-
-.ropa-tribal-sigil--left { left: 26px; }
-.ropa-tribal-sigil--right { right: 26px; }
-.ropa-tribal-sigil--right svg { animation-delay: -3.7s; }
-
-.ropa-tribal-sigil .tribal-sigil-core {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sigilCorePulse 3.2s ease-in-out infinite;
-}
-
-@keyframes sigilDrift {
-  0%, 100% { opacity: 0.12; transform: translate3d(0, 0, 0); }
-  50% { opacity: 0.24; transform: translate3d(0, -10px, 0); }
-}
-
-@keyframes sigilCorePulse {
-  0%, 100% { transform: scale(0.85); opacity: 0.55; }
-  50% { transform: scale(1.35); opacity: 1; }
-}
-
-@media (max-width: 820px) {
-  .tribal-wing,
-  .tribal-corner,
-  .ropa-tribal-sigil {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .cyber-cursor-ring svg,
-  .tribal-corner,
-  .tribal-wing,
-  .tribal-swash-float,
-  .tribal-draw-line,
-  .ropa-tribal-sigil svg {
+  .cyber-cursor-ring svg {
     animation: none !important;
   }
 }

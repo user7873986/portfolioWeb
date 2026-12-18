@@ -321,10 +321,7 @@
         if (!card) return;
 
         const idx = parseInt(card.dataset.index, 10);
-        if (idx === this.state.currentIndex) {
-          // Si tocas el central, abre Lightbox en máxima calidad
-          window.openLightbox(this.albums[idx]);
-        } else {
+        if (idx !== this.state.currentIndex) {
           this.state.setIndex(idx);
         }
       });
@@ -367,15 +364,11 @@
       window.addEventListener('keydown', (e) => {
         const desktopEl = document.getElementById('desktopView');
         if (desktopEl && desktopEl.style.display === 'none') return;
-        const lightbox = document.getElementById('lightboxModal');
-        if (!lightbox.classList.contains('hidden')) return;
 
         if (e.key === 'ArrowRight' || e.key === 'l') {
           this.state.setIndex(this.state.currentIndex + 1);
         } else if (e.key === 'ArrowLeft' || e.key === 'h') {
           this.state.setIndex(this.state.currentIndex - 1);
-        } else if (e.key === 'Enter') {
-          window.openLightbox(this.state.getCurrentAlbum());
         }
       });
 
@@ -416,7 +409,6 @@
       this.tracklistTitle = document.getElementById('classicTracklistTitle');
       this.descBox = document.getElementById('classicDescBox');
       this.tracklistList = document.getElementById('classicTracklistList');
-      this.hdBtn = document.getElementById('classicHdBtn');
 
       this.wheel = document.getElementById('clickWheel');
       this.btnMenu = document.getElementById('wheelBtnMenu');
@@ -564,8 +556,6 @@
         this.selectYearAndOpen();
       } else if (this.currentViewMode === 'nowPlaying') {
         this.showView('tracklist');
-      } else if (this.currentViewMode === 'tracklist') {
-        window.openLightbox(this.state.getCurrentAlbum());
       }
     }
 
@@ -608,11 +598,6 @@
         this.audio.toggleBeat((isPlaying) => {
           this.playStatusIcon.classList.toggle('hidden', !isPlaying);
         });
-      });
-
-      this.hdBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        window.openLightbox(this.state.getCurrentAlbum());
       });
 
       // Detección rotatoria de la Click Wheel
@@ -685,49 +670,7 @@
   }
 
   // ========================================================
-  // 5. LIGHTBOX MODAL HD
-  // ========================================================
-  function setupLightbox() {
-    const lightboxModal = document.getElementById('lightboxModal');
-    const lightboxImg = document.getElementById('lightboxImage');
-    const lightboxTitle = document.getElementById('lightboxTitle');
-    const lightboxArtist = document.getElementById('lightboxArtist');
-    const lightboxDesc = document.getElementById('lightboxDescription');
-    const lightboxDownload = document.getElementById('lightboxDownloadBtn');
-    const lightboxClose = document.getElementById('lightboxCloseBtn');
-    const lightboxBackdrop = document.getElementById('lightboxBackdrop');
-
-    window.openLightbox = function (album) {
-      if (!album) return;
-      const imgPath = album.file && (album.file.startsWith('static/') || album.file.startsWith('../'))
-        ? encodeURI(album.file.replace(/^\.\.\//, ''))
-        : encodeURI(`images/${album.file}`);
-      lightboxImg.src = imgPath;
-      lightboxTitle.textContent = album.title;
-      lightboxArtist.textContent = album.year
-        ? `${album.artist} (${album.year}) • ${album.genre}`
-        : album.artist;
-      lightboxDesc.textContent = album.fullDesc || album.shortDesc || '';
-      lightboxDownload.href = imgPath;
-      lightboxDownload.setAttribute('download', album.file);
-      lightboxModal.classList.remove('hidden');
-    };
-
-    function closeLightbox() {
-      lightboxModal.classList.add('hidden');
-      lightboxImg.src = '';
-    }
-
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightboxBackdrop.addEventListener('click', closeLightbox);
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-    });
-  }
-
-  // ========================================================
-  // 6. SECCIÓN ROPA: PERCHERO ARQUEADO 3D (REFERENCIA AFTER)
+  // 5. SECCIÓN ROPA: PERCHERO ARQUEADO 3D (REFERENCIA AFTER)
   // ========================================================
   class RopaRack {
     constructor(items, audio) {
@@ -749,6 +692,7 @@
       this.dragStartPos = 0;
       this.rafId = null;
 
+      this.rackAssembly = document.getElementById('ropaRackAssembly');
       this.rackStage = document.getElementById('ropaRackStage');
       this.rackTrack = document.getElementById('ropaRackTrack');
 
@@ -797,16 +741,6 @@
       return encodeURI(`${ROPA_DIR}/${item.file}`);
     }
 
-    openItemHd(item) {
-      if (!item || !window.openLightbox) return;
-      window.openLightbox({
-        title: item.name,
-        artist: `${item.collection} (${item.year}) • ${item.typeLabel}`,
-        file: `${ROPA_DIR}/${item.file}`,
-        fullDesc: item.detail
-      });
-    }
-
     renderRackItems() {
       this.rackTrack.innerHTML = '';
       this.itemNodes = [];
@@ -828,9 +762,7 @@
 
         el.addEventListener('click', () => {
           if (this.dragMoved) return;
-          if (idx === this.currentIndex) {
-            this.openItemHd(item);
-          } else {
+          if (idx !== this.currentIndex) {
             this.goToIndex(idx);
           }
         });
@@ -897,11 +829,13 @@
         // Rotación 3D en perspectiva para las prendas laterales (igual que la referencia)
         const angleFactor = Math.min(1, absDiff);
         const rotY = diff === 0 ? 0 : (diff < 0 ? 54 * angleFactor : -54 * angleFactor);
-        const scale = Math.max(0.74, 1 - absDiff * 0.075);
+        const scale = Math.max(0.72, 1 - absDiff * 0.065);
         const zDepth = -absDiff * 55;
-        const brightness = absDiff < 0.35 ? 1 : Math.max(0.72, 0.94 - absDiff * 0.06);
-        const zIndex = Math.round(100 - absDiff * 14);
+        const brightness = absDiff < 0.35 ? 1 : Math.max(0.68, 0.94 - absDiff * 0.055);
+        const zIndex = Math.max(1, Math.round(100 - absDiff * 9));
+        const isFar = absDiff > 5.5;
 
+        node.style.visibility = isFar ? 'hidden' : 'visible';
         node.style.zIndex = zIndex;
         node.style.filter = `brightness(${brightness.toFixed(3)})`;
         node.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), ${rodArcY.toFixed(1)}px, ${zDepth.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
@@ -954,8 +888,10 @@
     }
 
     setupEvents() {
+      const dragSurface = this.rackAssembly || this.rackStage;
+
       // Arrastre interactivo sobre el perchero
-      this.rackStage.addEventListener('pointerdown', (e) => {
+      dragSurface.addEventListener('pointerdown', (e) => {
         if (e.button !== 0 && e.pointerType === 'mouse') return;
         this.isDragging = true;
         this.dragMoved = false;
@@ -998,7 +934,7 @@
 
       // Rueda del ratón
       let wheelLock = false;
-      this.rackStage.addEventListener('wheel', (e) => {
+      dragSurface.addEventListener('wheel', (e) => {
         if (!this.isActive) return;
         e.preventDefault();
         if (wheelLock) return;
@@ -1013,12 +949,9 @@
       // Teclado en Ropa
       window.addEventListener('keydown', (e) => {
         if (!this.isActive) return;
-        const lightbox = document.getElementById('lightboxModal');
-        if (lightbox && !lightbox.classList.contains('hidden')) return;
 
         if (e.key === 'ArrowRight') this.goToIndex(this.currentIndex + 1);
         else if (e.key === 'ArrowLeft') this.goToIndex(this.currentIndex - 1);
-        else if (e.key === 'Enter') this.openItemHd(this.items[this.currentIndex]);
       });
 
       window.addEventListener('resize', () => {
@@ -1119,23 +1052,12 @@
       const imgPath = encodeURI(`static/futbol/${item.file}`);
       card.innerHTML = `<img class="futbol-card-img" src="${imgPath}" alt="${item.title}" loading="lazy">`;
 
-      card.addEventListener('click', () => {
-        if (window.openLightbox) {
-          window.openLightbox({
-            title: item.title,
-            artist: `Diseño de Fútbol (${item.year || '2026'})`,
-            file: `static/futbol/${item.file}`,
-            fullDesc: item.title
-          });
-        }
-      });
-
       cols[index % 4].appendChild(card);
     });
   }
 
   // ========================================================
-  // 9. MOTOR DE EFECTOS: TEXTO CINÉTICO, CURSOR CYBER Y TRIBALES
+  // 8. MOTOR DE EFECTOS: TEXTO CINÉTICO Y CURSOR CYBER
   // ========================================================
   const TextHoverFX = {
     init() {
@@ -1181,7 +1103,7 @@
       this.rafId = null;
 
       this.interactiveSelector = 'button, a, .cf-card, .futbol-card, .ropa-rack-item, .fx-text-kinetic, .fx-text-shimmer, .classic-menu-item';
-      this.dragSelector = '.cf-viewport, .ropa-rack-stage';
+      this.dragSelector = '.cf-viewport, .ropa-rack-assembly, .ropa-rack-stage';
 
       this.setupEvents();
     }
@@ -1231,7 +1153,6 @@
         if (e.target && e.target.closest && e.target.closest(this.dragSelector)) {
           this.cursorEl.classList.add('is-dragging');
         }
-        this.spawnTribalBurst(e.clientX, e.clientY);
       });
 
       window.addEventListener('pointerup', () => {
@@ -1253,21 +1174,6 @@
       `;
       this.trailLayer.appendChild(spark);
       setTimeout(() => spark.remove(), 540);
-    }
-
-    spawnTribalBurst(x, y) {
-      const burst = document.createElement('div');
-      burst.className = 'cyber-click-burst';
-      burst.style.left = `${x.toFixed(1)}px`;
-      burst.style.top = `${y.toFixed(1)}px`;
-      burst.innerHTML = `
-        <svg viewBox="0 0 64 64" fill="none">
-          <path d="M32 2 C34 22 42 30 62 32 C42 34 34 42 32 62 C30 42 22 34 2 32 C22 30 30 22 32 2 Z" stroke="#ff0d41" stroke-width="1.8" fill="none"/>
-          <path d="M12 12 L24 24 M52 12 L40 24 M12 52 L24 40 M52 52 L40 40" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
-        </svg>
-      `;
-      this.trailLayer.appendChild(burst);
-      setTimeout(() => burst.remove(), 460);
     }
 
     startLoop() {
@@ -1297,35 +1203,8 @@
     }
   }
 
-  class TribalAnimator {
-    constructor() {
-      this.nodes = Array.from(document.querySelectorAll('[data-tribal-parallax]'));
-      if (!this.nodes.length || !window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches) return;
-
-      this.nx = 0;
-      this.ny = 0;
-      this.rafId = null;
-
-      window.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch') return;
-        this.nx = (e.clientX / window.innerWidth) - 0.5;
-        this.ny = (e.clientY / window.innerHeight) - 0.5;
-
-        if (!this.rafId) {
-          this.rafId = requestAnimationFrame(() => {
-            this.nodes.forEach((node) => {
-              const depth = parseFloat(node.dataset.tribalParallax) || CONFIG.FX.TRIBAL_PARALLAX_PX;
-              node.style.transform = `translate3d(${(-this.nx * depth).toFixed(2)}px, ${(-this.ny * depth).toFixed(2)}px, 0)`;
-            });
-            this.rafId = null;
-          });
-        }
-      }, { passive: true });
-    }
-  }
-
   // ========================================================
-  // 10. INICIALIZACIÓN
+  // 9. INICIALIZACIÓN
   // ========================================================
   document.addEventListener('DOMContentLoaded', () => {
     const audio = new iPodAudioSystem();
@@ -1333,11 +1212,9 @@
 
     TextHoverFX.init();
     new CyberCursor();
-    new TribalAnimator();
 
     const coverFlow = new DesktopCoverFlow(state, audio);
     new MobileClassicIpod(state, audio);
-    setupLightbox();
     setupFutbolGallery();
 
     const ropaRack = new RopaRack(ROPA_DATA, audio);
